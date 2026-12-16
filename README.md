@@ -13,6 +13,32 @@ A real-time phone receptionist built with Twilio Conversation Relay, OpenAI, Fas
 - Optional transfer to a configured staff number.
 - Twilio signature validation for HTTP webhooks and WebSocket handshakes.
 
+## Built With
+
+This project is built with the following technologies:
+
+- **[Twilio Conversation Relay](https://www.twilio.com/en-us/voice/conversational-ai)** — Powers real-time inbound voice calls, speech recognition (STT), and text-to-speech (TTS) with WebSocket streaming for conversational AI.
+- **[Twilio Voice APIs](https://www.twilio.com/en-us/voice/api)** — Handles incoming calls, TwiML response generation, and optional call transfer to human agents via the Calls API.
+- **[OpenAI API](https://openai.com/api/)** — GPT-3.5-turbo with function calling for natural language understanding, business logic reasoning, and tool execution (order lookup, ticket creation, transfer requests).
+- **[FastAPI](https://fastapi.tiangolo.com/)** — High-performance Python web framework for REST endpoints and WebSocket handler.
+- **[SQLAlchemy 2.0](https://www.sqlalchemy.org/)** — ORM for database operations and schema management.
+- **[PostgreSQL](https://www.postgresql.org/)** — Production database (Railway managed service) for persistent storage of orders, tickets, and call logs.
+- **[Uvicorn](https://www.uvicorn.org/)** — ASGI application server for running FastAPI with WebSocket support.
+- **[Railway](https://railway.app/)** — Platform-as-a-Service for deploying the FastAPI backend and PostgreSQL database.
+- **[Python 3.11+](https://www.python.org/)** — Runtime environment.
+
+### Technology Stack Summary
+
+| Component | Technology | Purpose |
+|-----------|-----------|---------|
+| Voice Input/Output | Twilio Conversation Relay (WebSocket) | Real-time speech recognition and synthesis |
+| Inbound Calls | Twilio Voice API | Call handling and routing |
+| AI Agent | OpenAI GPT-3.5-turbo | Natural language understanding and decision-making |
+| Backend | FastAPI + Uvicorn | REST API and WebSocket handler |
+| Database | PostgreSQL (Railway) | Persistent data storage |
+| ORM | SQLAlchemy 2.0 | Database abstraction layer |
+| Deployment | Railway | Cloud hosting (backend + database) |
+
 ## Architecture
 
 Caller → Twilio Voice / Conversation Relay → FastAPI WebSocket → OpenAI tool-calling loop → SQLAlchemy database → spoken response.
